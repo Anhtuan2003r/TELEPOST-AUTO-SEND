@@ -1,4 +1,4 @@
-﻿"""Main menu handlers."""
+"""Main menu handlers."""
 
 from aiogram import F, Router
 from aiogram.types import CallbackQuery
@@ -30,16 +30,8 @@ async def show_main_menu(callback: CallbackQuery) -> None:
         account_service = AccountService(session)
         accounts = await account_service.list_accounts(user.id)
 
-    reply_markup = (
-        build_main_menu_keyboard(locale, include_admin=is_admin)
-        if accounts
-        else connect_account_keyboard(locale)
-    )
-    welcome_text = (
-        translate("welcome.title", locale=locale)
-        if accounts
-        else translate("welcome.no_account", locale=locale)
-    )
+    reply_markup = build_main_menu_keyboard(locale, include_admin=is_admin)
+    welcome_text = translate("welcome.title", locale=locale)
     await callback.message.edit_text(welcome_text, reply_markup=reply_markup)
     await callback.answer()
 

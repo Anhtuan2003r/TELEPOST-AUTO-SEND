@@ -1,4 +1,4 @@
-﻿"""Main menu keyboard builders."""
+"""Main menu keyboard builders."""
 
 from aiogram.types import InlineKeyboardMarkup
 from aiogram.utils.keyboard import InlineKeyboardBuilder
@@ -12,10 +12,11 @@ def main_menu_keyboard(locale: str = "vi") -> InlineKeyboardMarkup:
 
 def build_main_menu_keyboard(locale: str = "vi", include_admin: bool = False) -> InlineKeyboardMarkup:
     builder = InlineKeyboardBuilder()
-    builder.button(text=translate("menu.create_campaign", locale), callback_data="campaign:create")
-    builder.button(text=translate("menu.manage_campaigns", locale), callback_data="campaign:list")
-    builder.button(text=translate("menu.groups_topics", locale), callback_data="groups:browse")
-    builder.button(text=translate("menu.plans_payments", locale), callback_data="billing:plans")
+    builder.button(text="🔍 1. Bảng Điều Khiển Auto-Quét Nhóm", callback_data="groups:dashboard")
+    builder.button(text="💌 2. Thiết Lập Lời Chào Spam", callback_data="groups:set_spam")
+    builder.button(text="📊 3. Thống Kê Auto-Marketing", callback_data="groups:stats")
+    builder.button(text="📋 4. Xem Danh Sách Nhóm Đã Join", callback_data="groups:list_active")
+    builder.button(text="⚡ 5. Test Bắn Spam Ngay (Bỏ qua 5h)", callback_data="groups:test_spam")
     builder.button(text=translate("menu.settings", locale), callback_data="settings:open")
     if include_admin:
         builder.button(text=translate("menu.admin_panel", locale), callback_data="admin:panel")

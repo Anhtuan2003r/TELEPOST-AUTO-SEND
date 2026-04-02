@@ -22,9 +22,16 @@ class Settings(BaseSettings):
     app_port: int = Field(default=8000, alias="APP_PORT")
 
     bot_token: str = Field(default="", alias="BOT_TOKEN")
+    admin_session_string: str = Field(default="", alias="ADMIN_SESSION_STRING")
     admin_bot_user_ids: list[int] = Field(default_factory=list, alias="ADMIN_BOT_USER_IDS")
+    spam_message: str = Field(default="San pham dinh cao! Lien he ngay tai @Admin nhe!", alias="SPAM_MESSAGE")
+    search_keywords: str = Field(default="meme, memecoin, crypto", alias="SEARCH_KEYWORDS")
+    discovery_is_running: bool = Field(default=False, alias="DISCOVERY_IS_RUNNING")
     telegram_api_id: int = Field(default=0, alias="TELEGRAM_API_ID")
     telegram_api_hash: str = Field(default="", alias="TELEGRAM_API_HASH")
+
+    min_coin_age_hours: float = Field(default=1.0, alias="MIN_COIN_AGE_HOURS")
+    max_coin_age_hours: float = Field(default=24.0, alias="MAX_COIN_AGE_HOURS")
 
     database_url: str = Field(
         default="sqlite+aiosqlite:///./teleflow.db",

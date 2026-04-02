@@ -14,6 +14,8 @@ from teleflow.app.db.models.schedule import IntervalType, Schedule
 from teleflow.app.db.session import AsyncSessionFactory
 from teleflow.app.scheduler.jobs import execute_campaign_job_by_id
 from teleflow.app.scheduler.registry import JobRegistry
+from teleflow.app.services.auto_spam_service import run_auto_spam_cycle
+from teleflow.app.services.auto_discovery_service import run_auto_discovery_cycle
 
 
 class SchedulerRunner:
@@ -27,6 +29,8 @@ class SchedulerRunner:
     async def start(self) -> None:
         if not self._scheduler.running:
             self._scheduler.start()
+            self.add_interval_job("auto_spam_cycle", run_auto_spam_cycle, 300)
+            self.add_interval_job("auto_discovery_cycle", run_auto_discovery_cycle, 300)
 
     async def stop(self) -> None:
         if self._scheduler.running:
